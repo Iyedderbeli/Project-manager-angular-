@@ -1,0 +1,35 @@
+<div class="container mx-auto px-4 py-8">
+    <!-- Titre pour le gestionnaire de projet -->
+    <h1 class="text-4xl font-bold text-center mb-8 text-blue-600">{{ title }}</h1>
+
+    <!-- Affichage du nom du projet -->
+    <h2 class="text-2xl font-semibold text-gray-800 mb-6">{{ nameProj }}</h2>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Boucle pour afficher les projets -->
+        <div *ngFor="let project of projects" class="bg-white shadow-lg rounded-lg p-6" [ngClass]="{
+               'border-l-4': true,
+               'border-blue-500': project.status === 'En cours',
+               'border-green-500': project.status === 'Terminé',
+               'border-red-500': project.status === 'En attente'
+             }">
+            <!-- Affichage des détails du projet -->
+            <h3 class="text-2xl font-semibold text-gray-800">{{ project.name }}</h3>
+            <p class="text-sm text-gray-600"><strong>Manager:</strong> {{ project.manager }}</p>
+            <p class="text-sm text-gray-600"><strong>Start Date:</strong> {{ project.startDate | date }}</p>
+            <p class="text-sm text-gray-600"><strong>End Date:</strong> {{ project.endDate | date }}</p>
+            <span [ngClass]="{
+                'bg-blue-200 text-blue-800': project.status === 'En cours',
+                'bg-green-200 text-green-800': project.status === 'Terminé',
+                'bg-red-200 text-red-800': project.status === 'En attente'
+            }" class="inline-block mt-4 py-1 px-3 text-sm font-semibold rounded-full">
+                {{ project.status }}
+            </span>
+
+            <!-- Affichage des tâches pour chaque projet -->
+            <div *ngFor="let task of project.tasks" class="mt-4">
+                <app-task-list [tasks]="project.tasks"></app-task-list>
+            </div>
+        </div>
+    </div>
+</div>

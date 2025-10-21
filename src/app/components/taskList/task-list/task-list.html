@@ -1,0 +1,7 @@
+<div *ngFor="let task of tasks" [ngClass]="{
+  'bg-blue-200': task.status === 'En attente',
+  'bg-yellow-200': task.status === 'En cours',
+  'bg-green-200': task.status === 'Terminé'
+}">
+    <p>{{ task.title }} - {{ task.status }} - Priorité: {{ task.priority }}</p>
+</div>
